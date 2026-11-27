@@ -87,6 +87,14 @@ const brands = {
       <img className="brand-logo-img" src="/daab-logo.svg" alt="" loading="lazy" />
     ),
   },
+  oremda: {
+    id: "oremda",
+    name: "Oremda",
+    url: "https://oremda.com/",
+    logo: (
+      <img className="brand-logo-img" src="/oremda-logo.png" alt="" loading="lazy" />
+    ),
+  },
 };
 
 const items = [
@@ -101,6 +109,7 @@ const items = [
   brands.bankOfIndia,
   brands.cisoPrime,
   brands.daab,
+  brands.oremda,
 ];
 
 export default function Ticker() {

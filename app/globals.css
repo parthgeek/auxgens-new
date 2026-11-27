@@ -721,6 +721,10 @@ strong { font-weight: 600; }
   width: 3.8rem;
   height: 3.8rem;
 }
+.ticker-inline-logo-oremda .brand-logo-img {
+  max-width: 13.5rem;
+  max-height: 3.2rem;
+}
 @keyframes ticker {
   from { transform: translate3d(0,0,0); }
   to { transform: translate3d(-50%,0,0); }
