@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
 import ScrollToTop from "./components/ScrollToTop";
+import Snowfall from "./components/festive/Snowfall";
+import ChristmasWish from "./components/festive/ChristmasWish";
+import { FESTIVE_MODE } from "./data/festive";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -37,6 +40,12 @@ export default function RootLayout({
       <body>
         {children}
         <ScrollToTop />
+        {FESTIVE_MODE && (
+          <>
+            <Snowfall />
+            <ChristmasWish />
+          </>
+        )}
       </body>
     </html>
   );

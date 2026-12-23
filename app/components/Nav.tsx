@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import LogoLockup from "./LogoLockup";
+import { FESTIVE_MODE } from "../data/festive";
 
 const navItems = [
   { label: "Home", href: "/#home" },
@@ -72,6 +73,8 @@ export default function Nav() {
           className="nav-brand"
           logoClassName="nav-logo"
           taglineClassName="nav-tagline"
+          still
+          festive={FESTIVE_MODE}
         />
         <nav className="desktop-nav" aria-label="Primary navigation">
           <ul className="nav-links">

@@ -5303,3 +5303,197 @@ footer::before {
   .prod-logo-plate { height: 8rem; }
   .prod-hero-logo .prod-logo-plate { height: 10rem; }
 }
+
+/* ── FESTIVE (Christmas) — toggled by FESTIVE_MODE in app/data/festive.ts ── */
+
+/* Still nav logo with Santa cap */
+.logo-mark {
+  position: relative;
+  overflow: visible;
+}
+.logo-mark-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: inherit;
+}
+.logo-mark-cap {
+  position: absolute;
+  width: 52%;
+  left: 26%;
+  top: -9%;
+  height: auto;
+  transform: rotate(-13deg);
+  transform-origin: 45% 75%;
+  filter: drop-shadow(0 1.5px 1.5px rgba(14, 42, 18, .28));
+  pointer-events: none;
+}
+
+/* Snowfall: falling flakes over the whole page */
+.snowfall-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 950;
+}
+
+/* Snow piling up on cards (positioned in document coordinates by JS) */
+.snow-cap-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+  pointer-events: none;
+  z-index: 60;
+}
+.snow-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity .7s ease;
+  will-change: transform;
+}
+.snow-cap.is-shown { opacity: 1; }
+
+/* Christmas wish video pop-up */
+.xmas-wish {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(6, 22, 11, .66);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: xmas-wish-fade .35s ease both;
+}
+.xmas-wish.is-closing { animation: xmas-wish-fade-out .28s ease both; }
+.xmas-wish-dialog {
+  position: relative;
+  width: min(calc(84vh * 9 / 16), 430px, calc(100vw - 3rem));
+  width: min(calc(84dvh * 9 / 16), 430px, calc(100vw - 3rem));
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  animation: xmas-wish-pop .45s cubic-bezier(.2, .9, .3, 1.15) both;
+}
+.xmas-wish.is-closing .xmas-wish-dialog { animation: xmas-wish-drop .28s ease both; }
+.xmas-wish-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #0b1a10;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .14),
+    0 0 0 6px rgba(255, 255, 255, .06),
+    0 34px 90px -24px rgba(0, 0, 0, .7);
+}
+.xmas-wish-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.xmas-wish-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--deep);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  transition: transform .2s ease, background .2s ease;
+}
+.xmas-wish-close:hover { transform: rotate(90deg); background: var(--paper); }
+.xmas-wish-close:focus-visible,
+.xmas-wish-sound:focus-visible,
+.xmas-wish-btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+.xmas-wish-sound {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 36px;
+  padding: .5rem .8rem;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font: 500 .8rem/1 var(--fn-b);
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.xmas-wish-sound:hover { background: rgba(0, 0, 0, .62); }
+.xmas-wish-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 3rem 1rem 1.1rem;
+  background: linear-gradient(to top, rgba(5, 20, 9, .78), rgba(5, 20, 9, 0));
+  animation: xmas-wish-fade .4s ease both;
+}
+.xmas-wish-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+}
+.xmas-wish-btn {
+  padding: .7rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--deep);
+  font: 600 .82rem/1 var(--fn-b);
+  letter-spacing: .03em;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.xmas-wish-btn:hover { transform: translateY(-1px); background: #84d146; }
+.xmas-wish-btn.is-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, .45);
+  color: #fff;
+}
+.xmas-wish-btn.is-ghost:hover { background: rgba(255, 255, 255, .1); }
+
+@keyframes xmas-wish-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes xmas-wish-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes xmas-wish-pop {
+  from { opacity: 0; transform: translateY(24px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes xmas-wish-drop {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(16px) scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-wish, .xmas-wish-dialog, .xmas-wish-end,
+  .xmas-wish.is-closing, .xmas-wish.is-closing .xmas-wish-dialog { animation: none; }
+  .xmas-wish-close:hover { transform: none; }
+}
