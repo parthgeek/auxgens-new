@@ -14,6 +14,7 @@ export const complianceStandards: ComplianceStandard[] = [
     detail: "27001",
     tone: "blue",
   },
+  
   {
     title: "GDPR",
     sub: "Data Protection (EU)",
