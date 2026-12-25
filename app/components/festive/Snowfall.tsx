@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { SNOW_CAP_SELECTORS } from "../../data/festive";
+import { createSnowGround, smoothNoise } from "./snowGround";
 
 /*
  * Site-wide snowfall with snow that piles up on the top edge of cards.
@@ -14,6 +15,8 @@ import { SNOW_CAP_SELECTORS } from "../../data/festive";
  *   use `overflow: hidden`.
  * - Front-layer flakes that hit a cap's surface are absorbed and raise the
  *   height map where they landed, so the snow visibly accumulates over time.
+ * - Flakes that reach the bottom of the screen build up a drift there; see
+ *   snowGround.ts.
  */
 
 const BUCKET = 3; // px of card width per height-map column
@@ -73,21 +76,6 @@ function makeFlakeSprite(): HTMLCanvasElement {
   return sprite;
 }
 
-function smoothNoise(n: number): Float32Array {
-  const out = new Float32Array(n);
-  const p1 = Math.random() * Math.PI * 2;
-  const p2 = Math.random() * Math.PI * 2;
-  const p3 = Math.random() * Math.PI * 2;
-  for (let i = 0; i < n; i++) {
-    const t = i / Math.max(1, n - 1);
-    out[i] =
-      0.5 * Math.sin(t * 6.3 + p1) +
-      0.3 * Math.sin(t * 15.1 + p2) +
-      0.2 * Math.sin(t * 31.7 + p3);
-  }
-  return out;
-}
-
 function capMaxHeight(width: number) {
   const ceiling = window.innerWidth < 640 ? 13 : 20;
   return Math.max(8, Math.min(ceiling, width * 0.06));
@@ -125,6 +113,7 @@ export default function Snowfall() {
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const sprite = makeFlakeSprite();
+    const ground = createSnowGround(ctx, sprite);
 
     const layer = document.createElement("div");
     layer.className = "snow-cap-layer";
@@ -171,6 +160,7 @@ export default function Snowfall() {
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ground.resize(vw, vh);
       const target = reduceMotion ? 0 : Math.round(Math.min(380, Math.max(70, (vw * vh) / 3800)));
       if (flakes.length > target) flakes.length = target;
       while (flakes.length < target) flakes.push(newFlake(false));
@@ -391,6 +381,7 @@ export default function Snowfall() {
 
       // 2. Move and draw falling flakes; front flakes can land on caps.
       ctx.clearRect(0, 0, vw, vh);
+      ground.update(f, sy);
       const wind = Math.sin(time * 0.0035) * 0.35 + Math.sin(time * 0.0011) * 0.2;
       for (let k = 0; k < flakes.length; k++) {
         const p = flakes[k];
@@ -416,15 +407,18 @@ export default function Snowfall() {
           if (flakes[k] !== p) continue;
         }
 
-        if (p.y > vh + 10) flakes[k] = newFlake(true);
-        else if (p.x < -10) p.x = vw + 10;
+        if (ground.catchFlake(p.x, p.y, p.r)) {
+          flakes[k] = newFlake(true);
+          continue;
+        }
+        if (p.x < -10) p.x = vw + 10;
         else if (p.x > vw + 10) p.x = -10;
 
         const d = p.r * 3.2;
         ctx.globalAlpha = p.alpha;
         ctx.drawImage(sprite, p.x - d / 2, p.y - d / 2, d, d);
       }
-      ctx.globalAlpha = 1;
+      ground.draw();
 
       // 3. Redraw caps whose snow changed.
       for (let c = 0; c < active.length; c++) {
@@ -439,6 +433,7 @@ export default function Snowfall() {
       cancelAnimationFrame(raf);
       window.clearTimeout(scanTimer);
       window.removeEventListener("resize", resize);
+      ground.destroy();
       mo.disconnect();
       io.disconnect();
       layer.remove();
