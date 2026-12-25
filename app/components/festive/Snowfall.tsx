@@ -89,8 +89,8 @@ function smoothNoise(n: number): Float32Array {
 }
 
 function capMaxHeight(width: number) {
-  const ceiling = window.innerWidth < 640 ? 11 : 16;
-  return Math.max(7, Math.min(ceiling, width * 0.05));
+  const ceiling = window.innerWidth < 640 ? 13 : 20;
+  return Math.max(8, Math.min(ceiling, width * 0.06));
 }
 
 function buildShape(width: number, maxH: number) {
@@ -148,19 +148,19 @@ export default function Snowfall() {
     let flakes: Flake[] = [];
 
     const newFlake = (fromTop: boolean): Flake => {
-      const front = Math.random() < 0.45;
-      const r = front ? 1.9 + Math.random() * 1.8 : 0.9 + Math.random() * 1.1;
+      const front = Math.random() < 0.5;
+      const r = front ? 2.2 + Math.random() * 2.4 : 1.1 + Math.random() * 1.3;
       return {
         x: Math.random() * vw,
         y: fromTop ? -10 - Math.random() * 40 : Math.random() * vh,
         r,
-        vy: (front ? 0.55 : 0.32) + Math.random() * 0.45 + r * 0.08,
+        vy: (front ? 0.7 : 0.42) + Math.random() * 0.55 + r * 0.1,
         sway: 0.25 + Math.random() * 0.55,
         phase: Math.random() * Math.PI * 2,
         spin: 0.008 + Math.random() * 0.018,
         drift: (Math.random() - 0.5) * 0.25,
         front,
-        alpha: front ? 0.85 + Math.random() * 0.15 : 0.45 + Math.random() * 0.25,
+        alpha: front ? 0.9 + Math.random() * 0.1 : 0.6 + Math.random() * 0.25,
       };
     };
 
@@ -171,7 +171,7 @@ export default function Snowfall() {
       canvas.width = Math.round(vw * dpr);
       canvas.height = Math.round(vh * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const target = reduceMotion ? 0 : Math.round(Math.min(150, Math.max(28, (vw * vh) / 9500)));
+      const target = reduceMotion ? 0 : Math.round(Math.min(380, Math.max(70, (vw * vh) / 3800)));
       if (flakes.length > target) flakes.length = target;
       while (flakes.length < target) flakes.push(newFlake(false));
       for (const cap of caps.values()) cap.width = -1; // force re-measure
@@ -194,7 +194,7 @@ export default function Snowfall() {
       } else {
         // Fresh card: start with a light dusting that then builds up.
         const noise = smoothNoise(n);
-        const base = reduceMotion ? 0.7 : 0.42;
+        const base = reduceMotion ? 0.75 : 0.55;
         for (let i = 0; i < n; i++) {
           heights[i] = limits[i] * Math.max(0.12, base + noise[i] * 0.12);
         }
