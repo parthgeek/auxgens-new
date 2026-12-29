@@ -1,6 +1,6 @@
 // Seasonal (Christmas / New Year) site decorations.
 // Set FESTIVE_MODE to false to switch off the snowfall, the snow caps on
-// cards, the Santa cap on the nav logo and the Christmas video pop-up.
+// cards and the Christmas video pop-up.
 export const FESTIVE_MODE = true;
 
 // Video shown in the Christmas wish pop-up (served from /public).

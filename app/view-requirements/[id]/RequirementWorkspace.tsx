@@ -248,12 +248,7 @@ export default function RequirementWorkspace({
         </div>
       </header>
 
-      {!aiReady && (
-        <p className="vr-notice">
-          Resumes can be stored, but not scored until <code>OPENAI_API_KEY</code> is set
-          on the server.
-        </p>
-      )}
+
       {error && <p className="vr-notice is-error" role="alert">{error}</p>}
 
       <div className="vr-columns">
@@ -446,6 +441,7 @@ export default function RequirementWorkspace({
                     key={resume.id}
                     resume={resume}
                     fileUrl={`/api/view-requirements${apiPath}/resumes/${resume.id}/file`}
+                    photoUrl={`/api/view-requirements${apiPath}/resumes/${resume.id}/photo?v=2`}
                     showRole={(roles?.length ?? 0) > 1}
                     isAnalysing={analysing.has(resume.id)}
                     canAnalyse={aiReady}
@@ -458,11 +454,7 @@ export default function RequirementWorkspace({
                   />
                 ))}
               </ul>
-              <p className="vr-muted vr-footnote">
-                Match is the share of requirements met. Must-haves count three times as
-                much as nice-to-haves, and partly met counts half. AI can miss things, so
-                read the resume before rejecting anyone.
-              </p>
+         
             </>
           ) : (
             <div className="vr-empty">

@@ -4,9 +4,10 @@
  * panelStore imports at requirementStore, and drop the mock branches in
  * resumeAnalysis.ts and PanelShell.tsx.
  */
-import { storeIsConfigured } from "../requirementStore";
-
-/** Development only, so the live site can never show or accept sample data. */
+/**
+ * Development only, so the live site can never show or accept sample data. Off
+ * once a Supabase URL is set, so a missing key is reported, not hidden by it.
+ */
 export function mockModeIsOn() {
-  return process.env.NODE_ENV === "development" && !storeIsConfigured();
+  return process.env.NODE_ENV === "development" && !process.env.NEXT_PUBLIC_SUPABASE_URL;
 }

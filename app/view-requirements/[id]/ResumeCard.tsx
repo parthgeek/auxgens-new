@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { PiCheckBold, PiCircleHalfFill, PiXBold } from "react-icons/pi";
 import type { Assessment, Decision, Resume } from "@/app/lib/requirementTypes";
 import ConfirmButton from "../ConfirmButton";
@@ -19,7 +19,18 @@ function matchHue(score: number) {
   return Math.round(score < 50 ? 8 + score * 0.68 : 42 + (score - 50) * 1.5);
 }
 
-function ScoreRing({ score, isAnalysing }: { score: number | null; isAnalysing: boolean }) {
+/** The ring holds the candidate's photo, or the percentage when there is none. */
+function ScoreRing({
+  score,
+  isAnalysing,
+  photoUrl,
+}: {
+  score: number | null;
+  isAnalysing: boolean;
+  photoUrl: string;
+}) {
+  const [hasPhoto, setHasPhoto] = useState(false);
+  const value = <strong>{isAnalysing ? "…" : score === null ? "–" : `${score}%`}</strong>;
   return (
     <div className={`vr-score${isAnalysing ? " is-busy" : ""}`}>
       <div className="vr-ring">
@@ -36,11 +47,26 @@ function ScoreRing({ score, isAnalysing }: { score: number | null; isAnalysing: 
             />
           )}
         </svg>
-        <strong>{isAnalysing ? "…" : score === null ? "–" : `${score}%`}</strong>
+        {/* eslint-disable-next-line @next/next/no-img-element -- private, already sized */}
+        <img
+          // The photo can finish loading before React attaches onLoad.
+          ref={(image) => {
+            if (image?.complete && image.naturalWidth > 0) setHasPhoto(true);
+          }}
+          className={`vr-photo${hasPhoto ? " is-loaded" : ""}`}
+          src={photoUrl}
+          alt=""
+          loading="lazy"
+          onLoad={() => setHasPhoto(true)}
+        />
+        {!hasPhoto && value}
       </div>
-      <span>
-        {isAnalysing ? "Analysing" : score === null ? "Not scored" : matchLabel(score)}
-      </span>
+      <div>
+        {hasPhoto && !isAnalysing && score !== null && value}
+        <span>
+          {isAnalysing ? "Analysing" : score === null ? "Not scored" : matchLabel(score)}
+        </span>
+      </div>
     </div>
   );
 }
@@ -91,6 +117,7 @@ function Points({ title, items }: { title: string; items: string[] }) {
 export default function ResumeCard({
   resume,
   fileUrl,
+  photoUrl,
   showRole,
   isAnalysing,
   canAnalyse,
@@ -100,6 +127,7 @@ export default function ResumeCard({
 }: {
   resume: Resume;
   fileUrl: string;
+  photoUrl: string;
   showRole: boolean;
   isAnalysing: boolean;
   canAnalyse: boolean;
@@ -128,7 +156,7 @@ export default function ResumeCard({
       className={`vr-card vr-resume${score === null ? "" : " is-scored"}`}
       style={score === null ? undefined : ({ "--hue": matchHue(score) } as CSSProperties)}
     >
-      <ScoreRing score={score} isAnalysing={isAnalysing} />
+      <ScoreRing score={score} isAnalysing={isAnalysing} photoUrl={photoUrl} />
 
       <div className="vr-resume-body">
         <div className="vr-resume-top">

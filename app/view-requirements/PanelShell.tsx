@@ -7,6 +7,17 @@ import { aiIsMocked } from "../lib/resumeAnalysis";
 import LoginForm from "./LoginForm";
 import "./panel.css";
 
+export function PanelFrame({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <Nav />
+      <main className="vr-page">
+        <div className="wrap">{children}</div>
+      </main>
+    </>
+  );
+}
+
 /**
  * Wraps every panel page. `load` runs only for a signed-in user, so page data
  * can never reach the browser without a session.
@@ -30,11 +41,7 @@ export default async function PanelShell({ load }: { load: () => Promise<ReactNo
     const page = await load();
     content = mockModeIsOn() ? (
       <>
-        <p className="vr-notice">
-          <strong>Sample mode.</strong> Supabase is not connected, so anything you add is
-          lost when the server restarts.
-          {aiIsMocked() && " Match scores are invented and do not reflect the files you upload."}
-        </p>
+      
         {page}
       </>
     ) : (
@@ -42,12 +49,5 @@ export default async function PanelShell({ load }: { load: () => Promise<ReactNo
     );
   }
 
-  return (
-    <>
-      <Nav />
-      <main className="vr-page">
-        <div className="wrap">{content}</div>
-      </main>
-    </>
-  );
+  return <PanelFrame>{content}</PanelFrame>;
 }
