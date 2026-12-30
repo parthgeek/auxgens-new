@@ -81,7 +81,7 @@ export type Product = {
     title: string;
     body: string;
   };
-  website: {
+  website?: {
     label: string;
     href: string;
   };
@@ -239,10 +239,6 @@ export const products: Product[] = [
     cta: {
       title: "Make cyber and AI risk decisions count.",
       body: "Whether you're strengthening governance, improving audit readiness, reducing business exposure or scaling CISO-grade oversight, explore a governance and assurance discussion with Auxgens + CISOPrime.",
-    },
-    website: {
-      label: "cisoprime.io",
-      href: "https://www.cisoprime.io/",
     },
   },
 ];

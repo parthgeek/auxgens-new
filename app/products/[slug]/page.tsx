@@ -72,15 +72,17 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <a href="/contact-us#contact-form" className="btn-lime">
                   Request a briefing
                 </a>
-                <a
-                  href={product.website.href}
-                  className="btn-ghost-light prod-btn-icon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Visit {product.website.label}
-                  <PiArrowUpRightBold aria-hidden="true" focusable="false" />
-                </a>
+                {product.website && (
+                  <a
+                    href={product.website.href}
+                    className="btn-ghost-light prod-btn-icon"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit {product.website.label}
+                    <PiArrowUpRightBold aria-hidden="true" focusable="false" />
+                  </a>
+                )}
               </div>
             </div>
             <div className="prod-hero-logo anim d1">
@@ -312,7 +314,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               </div>
               <div className="cta-meta">
                 <span>contact@auxgens.net</span>
-                <span>{product.website.label}</span>
+                {product.website && <span>{product.website.label}</span>}
               </div>
             </div>
           </div>

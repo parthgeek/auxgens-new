@@ -74,7 +74,6 @@ const brands = {
   cisoPrime: {
     id: "ciso-prime",
     name: "CISO Prime",
-    url: "https://www.cisoprime.io/",
     logo: (
       <img className="brand-logo-img" src="/ciso-prime-logo.png" alt="" loading="lazy" />
     ),
@@ -123,25 +122,37 @@ export default function Ticker() {
             className="ticker-group"
             aria-hidden={groupIndex === 1 ? true : undefined}
           >
-            {items.map((brand, i) => (
-              <a
-                key={`${brand.name}-${groupIndex}-${i}`}
-                href={brand.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ticker-item"
-                tabIndex={groupIndex === 1 ? -1 : 0}
-                aria-label={`Visit ${brand.name}`}
-              >
-                <span className={`ticker-inline-logo ticker-inline-logo-${brand.id}`} aria-hidden="true">
-                  {brand.logo}
-                </span>
-                <span className="ticker-label">{brand.name}</span>
-                <span className={`ticker-logo ticker-logo-${brand.id}`} aria-hidden="true">
-                  {brand.logo}
-                </span>
-              </a>
-            ))}
+            {items.map((brand, i) => {
+              const content = (
+                <>
+                  <span className={`ticker-inline-logo ticker-inline-logo-${brand.id}`} aria-hidden="true">
+                    {brand.logo}
+                  </span>
+                  <span className="ticker-label">{brand.name}</span>
+                  <span className={`ticker-logo ticker-logo-${brand.id}`} aria-hidden="true">
+                    {brand.logo}
+                  </span>
+                </>
+              );
+
+              return brand.url ? (
+                <a
+                  key={`${brand.name}-${groupIndex}-${i}`}
+                  href={brand.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ticker-item"
+                  tabIndex={groupIndex === 1 ? -1 : 0}
+                  aria-label={`Visit ${brand.name}`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={`${brand.name}-${groupIndex}-${i}`} className="ticker-item">
+                  {content}
+                </div>
+              );
+            })}
           </div>
         ))}
       </div>

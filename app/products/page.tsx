@@ -84,15 +84,17 @@ export default function ProductsPage() {
                       Explore {product.name}
                       <PiArrowRightDuotone aria-hidden="true" focusable="false" />
                     </span>
-                    <a
-                      href={product.website.href}
-                      className="prod-card-ext"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {product.website.label}
-                      <PiArrowUpRightBold aria-hidden="true" focusable="false" />
-                    </a>
+                    {product.website && (
+                      <a
+                        href={product.website.href}
+                        className="prod-card-ext"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {product.website.label}
+                        <PiArrowUpRightBold aria-hidden="true" focusable="false" />
+                      </a>
+                    )}
                   </div>
                 </article>
               ))}
