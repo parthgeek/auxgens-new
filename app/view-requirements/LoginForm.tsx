@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+// import Link from "next/link"; // Needed by the "Forgot password?" link below.
 import { useRouter } from "next/navigation";
 import { useState, useTransition, type FormEvent } from "react";
 import { errorMessage, sendJson } from "./api";
@@ -46,9 +46,11 @@ export default function LoginForm() {
       <button className="vr-button" disabled={busy}>
         {busy ? "Signing in…" : "Sign in"}
       </button>
+      {/* Temporarily hidden.
       <Link className="vr-link" href="/view-requirements/forgot-password">
         Forgot password?
       </Link>
+      */}
     </form>
   );
 }
