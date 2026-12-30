@@ -1,3 +1,13 @@
+import type { ReactNode } from "react";
+
+type Brand = {
+  id: string;
+  name: string;
+  /** Brands without a url are shown without a link. */
+  url?: string;
+  logo: ReactNode;
+};
+
 const brands = {
   dell: {
     id: "dell",
@@ -96,7 +106,7 @@ const brands = {
   },
 };
 
-const items = [
+const items: Brand[] = [
   brands.dell,
   brands.rsa,
   brands.versa,
