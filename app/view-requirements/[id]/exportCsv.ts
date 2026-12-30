@@ -7,6 +7,7 @@ function cell(value: string | number | null | undefined) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
+
 export function downloadCsv(name: string, resumes: Resume[]) {
   const list = (resume: Resume, status: Assessment["status"]) =>
     resume.analysis?.assessments
